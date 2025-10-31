@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+
+<div class="login-card">
+  <!-- Left image section -->
+  <div class="image-section">
+    <div class="dot small" style="top:10%; left:15%;"></div>
+    <div class="dot medium" style="top:40%; left:60%;"></div>
+    <div class="dot large" style="top:70%; left:30%;"></div>
+  </div>
+
+  <!-- Right form section -->
+  <div class="form-section">
+       <div id="dots-container"></div>
+
+    <div class="form-container">
+      <h2>Login</h2>
+      <form id="loginForm" novalidate>
+        <div class="mb-3">
+          <label for="userName" class="form-label">Name</label>
+          <input type="text" class="form-control" id="userName" placeholder="Enter your name" maxlength="20" required>
+          <small class="text-danger" id="nameError"></small>
+        </div>
+
+        <div class="mb-3">
+          <label for="userPhone" class="form-label">Phone Number</label>
+          <input type="tel" class="form-control" id="userPhone" placeholder="10-digit number" maxlength="10" required>
+          <small class="text-danger" id="phoneError"></small>
+        </div>
+
+        <div class="mb-3">
+          <label for="userEmail" class="form-label">Email</label>
+          <input type="email" class="form-control" id="userEmail" placeholder="Enter your email" required>
+          <small class="text-danger" id="emailError"></small>
+        </div>
+
+        <div class="mb-3">
+          <label for="userPass" class="form-label">Password</label>
+          <input type="password" class="form-control" id="userPass" placeholder="Enter a strong password" required>
+          <small class="text-danger" id="passError"></small>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 mt-3">Submit</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+const form = document.getElementById('loginForm');
+const nameInput = document.getElementById('userName');
+const phoneInput = document.getElementById('userPhone');
+const emailInput = document.getElementById('userEmail');
+const passInput = document.getElementById('userPass');
+
+const nameErr = document.getElementById('nameError');
+const phoneErr = document.getElementById('phoneError');
+const emailErr = document.getElementById('emailError');
+const passErr = document.getElementById('passError');
+
+const nameCheck = /^[A-Za-z\s]{3,20}$/;
+const phoneCheck = /^[0-9]{10}$/;
+const emailCheck = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;  
+const passCheck = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
+
+function showError(input, errorField, message) {
+  input.classList.add('is-invalid');
+  errorField.textContent = message;
+}
+
+function clearError(input, errorField) {
+  input.classList.remove('is-invalid');
+  errorField.textContent = '';
+}
+
+nameInput.addEventListener('input', () => {
+  if (!nameCheck.test(nameInput.value.trim())) {
+    showError(nameInput, nameErr, 'Only letters allowed (3–20 characters).');
+  } else {
+    clearError(nameInput, nameErr);
+  }
+});
+
+phoneInput.addEventListener('input', () => {
+  if (!phoneCheck.test(phoneInput.value.trim())) {
+    showError(phoneInput, phoneErr, 'Enter a valid 10-digit number.');
+  } else {
+    clearError(phoneInput, phoneErr);
+  }
+});
+
+emailInput.addEventListener('input', () => {
+  if (!emailCheck.test(emailInput.value.trim())) {
+    showError(emailInput, emailErr, 'Please enter a valid email address.');
+  } else {
+    clearError(emailInput, emailErr);
+  }
+});
+
+passInput.addEventListener('input', () => {
+  const value = passInput.value.trim();
+  if (value.length < 8) {
+    showError(passInput, passErr, 'At least 8 characters required.');
+  } else if (!passCheck.test(value)) {
+    showError(passInput, passErr, 'Use uppercase, lowercase, number & symbol.');
+  } else {
+    clearError(passInput, passErr);
+  }
+});
+
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  let valid = true;
+
+  if (!nameCheck.test(nameInput.value.trim())) {
+    showError(nameInput, nameErr, 'Please enter a valid name.');
+    valid = false;
+  }
+  if (!phoneCheck.test(phoneInput.value.trim())) {
+    showError(phoneInput, phoneErr, 'Phone must be 10 digits.');
+    valid = false;
+  }
+  if (!emailCheck.test(emailInput.value.trim())) {
+    showError(emailInput, emailErr, 'Invalid email address.');
+    valid = false;
+  }
+  if (!passCheck.test(passInput.value.trim())) {
+    showError(passInput, passErr, 'Password not strong enough.');
+    valid = false;
+  }
+
+  if (valid) {
+    alert('✅ Form submitted successfully!');
+    form.reset();
+    clearError(nameInput, nameErr);
+    clearError(phoneInput, phoneErr);
+    clearError(emailInput, emailErr);
+    clearError(passInput, passErr);
+  }
+});
+
+ // Generate 60 floating dots dynamically
+    const container = document.getElementById('dots-container');
+    for(let i=1; i<=60; i++){
+      const dot = document.createElement('div');
+      dot.classList.add('dot');
+      // Random top and left positions
+      const top = Math.random()*100;
+      const left = Math.random()*100;
+      dot.style.top = `${top}%`;
+      dot.style.left = `${left}%`;
+      // Random animation delay
+      dot.style.animationDelay = `${Math.random()*6}s`;
+      container.appendChild(dot);
+    } 
+</script>
+
+</body>
+</html>

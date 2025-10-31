@@ -1,0 +1,188 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #e8f0ff, #f4f6f8);
+  min-height: 100vh;
+  width: 100vw;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Floating decorative circles */
+body::before,
+body::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  z-index: 1;
+}
+
+body::before {
+  width: 120px;
+  height: 120px;
+  background: rgba(0, 123, 255, 0.15);
+  top: 20%;
+  left: 10%;
+  animation: float 8s ease-in-out infinite;
+}
+
+body::after {
+  width: 80px;
+  height: 80px;
+  background: rgba(0, 200, 255, 0.1);
+  bottom: 15%;
+  right: 15%;
+  animation: float 10s ease-in-out infinite alternate;
+}
+
+@keyframes float {
+  0% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(180deg); }
+  100% { transform: translateY(0) rotate(360deg); }
+}
+
+/* Login card layout */
+.login-card {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  overflow: hidden;
+  position: relative;
+  z-index: 2;
+}
+
+/* Left image section */
+.image-section {
+  flex: 1;
+  background-image: url('image.jpg');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.image-section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 123, 255, 0.35),
+    rgba(0, 0, 50, 0.4)
+  );
+}
+
+.image-section::before {
+  content: "Welcome Back!";
+  position: absolute;
+  bottom: 60px;
+  left: 50px;
+  color: #ffffff;
+  font-size: 2rem;
+  font-weight: 600;
+  z-index: 2;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.6);
+}
+
+/* Right form section */
+.form-section {
+  flex: 1;
+  background: linear-gradient(135deg, #ffffff, #f3f6fc);
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Form box */
+.form-container {
+  width: 100%;
+  max-width: 420px;
+  padding: 50px 40px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 3;
+}
+
+.form-container h2 {
+  text-align: center;
+  color: #1a1a2e;
+  font-weight: 700;
+  margin-bottom: 30px;
+  background: linear-gradient(90deg, #007bff, #0056b3);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Form inputs */
+.form-control {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 16px;
+  background-color: #fdfdfd;
+  transition: all 0.3s ease;
+}
+
+.form-control:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 8px rgba(0, 123, 255, 0.2);
+  background-color: #fff;
+  outline: none;
+}
+
+/* Button */
+.btn-primary {
+  background: linear-gradient(90deg, #007bff, #0056b3);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 14px 22px;
+  font-size: 16px;
+  width: 100%;
+  box-shadow: 0 0 12px rgba(0, 123, 255, 0.25);
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 18px rgba(0, 123, 255, 0.35);
+}
+
+
+/* Floating dots container */
+#dots-container {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* Dots styling */
+.dot {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(0,123,255,0.5);
+  opacity: 0.8;
+  animation: floatDots 6s ease-in-out infinite;
+}
+
+@keyframes floatDots {
+  0% { transform: translateY(0) translateX(0); opacity: 0.8; }
+  50% { transform: translateY(-15px) translateX(10px); opacity: 0.5; }
+  100% { transform: translateY(0) translateX(0); opacity: 0.8; }
+}
+
+@media(max-width:991px) {
+  .login-card { flex-direction: column; height:auto; }
+  .image-section { height: 30vh; }
+  .form-container { padding: 30px; }
+}
